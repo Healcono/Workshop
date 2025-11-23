@@ -1,6 +1,6 @@
 
 import React, { useState, useEffect } from 'react';
-import { Calendar, MapPin, CheckCircle, User, Award, ExternalLink, CreditCard, Lock } from 'lucide-react';
+import { Calendar, MapPin, CheckCircle, User, Award, ExternalLink, CreditCard, Lock, Download } from 'lucide-react';
 import Countdown from './components/Countdown';
 import SurveyModal from './components/SurveyModal';
 import CertificateModal from './components/CertificateModal';
@@ -78,23 +78,35 @@ function App() {
           ویژه دانشجویان دکتری و اعضای هیأت علمی علوم پزشکی
         </p>
         
-        <div className="mt-8">
+        <div className="mt-8 flex flex-col sm:flex-row justify-center gap-4">
+          {/* Resources Link */}
           {isWebinarOver ? (
              <a 
               href={LINKS.gamerApp} 
               target="_blank" 
               rel="noreferrer"
-              className="inline-flex items-center bg-white text-blue-900 font-bold py-3 px-8 rounded-lg hover:bg-blue-50 transition-all transform hover:scale-105 shadow-lg"
+              className="inline-flex items-center justify-center bg-white text-blue-900 font-bold py-3 px-8 rounded-lg hover:bg-blue-50 transition-all transform hover:scale-105 shadow-lg"
             >
               <ExternalLink className="ml-2 w-5 h-5" />
               منابع کارگاه
             </a>
           ) : (
-            <span className="inline-flex items-center bg-gray-600 text-gray-300 font-bold py-3 px-8 rounded-lg cursor-not-allowed opacity-80 border border-gray-500">
+            <span className="inline-flex items-center justify-center bg-gray-600 text-gray-300 font-bold py-3 px-8 rounded-lg cursor-not-allowed opacity-80 border border-gray-500">
               <ExternalLink className="ml-2 w-5 h-5" />
-              لینک منابع (پس از پایان کارگاه فعال می‌شود)
+              لینک منابع (پس از پایان کارگاه)
             </span>
           )}
+
+          {/* Poster Download Link */}
+          <a 
+            href={LINKS.poster} 
+            target="_blank" 
+            rel="noreferrer"
+            className="inline-flex items-center justify-center bg-indigo-600 text-white font-bold py-3 px-8 rounded-lg hover:bg-indigo-700 transition-all transform hover:scale-105 shadow-lg"
+          >
+            <Download className="ml-2 w-5 h-5" />
+            دانلود پوستر کارگاه
+          </a>
         </div>
       </section>
 
@@ -120,7 +132,7 @@ function App() {
                 </div>
                 <div>
                   <p className="font-semibold text-gray-700">شنبه ۲۲ تا دوشنبه ۲۴ آذر ماه ۱۴۰۴</p>
-                  <p className="text-sm text-gray-500 mt-1">ساعت ۸:۰۰ الی ۱۱:۰۰</p>
+                  <p className="text-sm text-gray-500 mt-1">ساعت ۹:۰۰ الی ۱۲:۰۰</p>
                 </div>
               </div>
               <div className="flex items-start">
@@ -181,7 +193,7 @@ function App() {
               <li className="flex items-start bg-green-50 p-3 rounded-lg">
                 <span className="text-green-600 ml-3 text-xl mt-1">✅</span>
                 <div>
-                    <span className="font-bold block text-gray-800">۱. مبانی نظری و فلسفی پژوهش کیفی و رویکرد گراندد تئوری</span>
+                    <span className="font-bold block text-gray-800">۱. مبانی نظری و فلسفی پژوهش کیفی با رویکرد گراندد تئوری</span>
                     <span className="text-sm text-gray-600 block mt-1 leading-relaxed">
                         (پارادایم‌های تحقیق کیفی، منطق داده‌محور، نقش پژوهشگر، انواع گراندد تئوری)
                     </span>
@@ -199,7 +211,7 @@ function App() {
               <li className="flex items-start bg-green-50 p-3 rounded-lg">
                 <span className="text-green-600 ml-3 text-xl mt-1">✅</span>
                 <div>
-                    <span className="font-bold block text-gray-800">۳. تحلیل داده‌ها و تولید نظریه: کدگذاری باز، محوری و انتخابی</span>
+                    <span className="font-bold block text-gray-800">۳. تحلیل داده‌ها و تولید نظریه</span>
                     <span className="text-sm text-gray-600 block mt-1 leading-relaxed">
                         (شناسایی مقوله‌ها، ساخت مدل مفهومی، یکپارچه‌سازی یافته‌ها و نوشتن روایت نظری)
                     </span>

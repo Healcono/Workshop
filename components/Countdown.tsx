@@ -1,3 +1,4 @@
+
 import React, { useState, useEffect } from 'react';
 import { CONFIG } from '../constants';
 
@@ -38,8 +39,8 @@ const Countdown: React.FC = () => {
     if (isFinished) {
         return (
             <div className="bg-white rounded-xl shadow-md p-6 mb-8 text-center">
-                <h3 className="text-2xl font-bold text-gray-800 mb-4">وضعیت وبینار</h3>
-                <p className="text-2xl font-bold text-blue-600 mt-4">وبینار آغاز شده است!</p>
+                <h3 className="text-2xl font-bold text-gray-800 mb-4">وضعیت کارگاه</h3>
+                <p className="text-2xl font-bold text-blue-600 mt-4">کارگاه آغاز شده است!</p>
             </div>
         );
     }
@@ -48,7 +49,7 @@ const Countdown: React.FC = () => {
 
     return (
         <section className="bg-white rounded-xl shadow-md p-6 mb-8 text-center">
-            <h3 className="text-2xl font-bold text-gray-800 mb-4">زمان باقی‌مانده تا شروع وبینار</h3>
+            <h3 className="text-2xl font-bold text-gray-800 mb-4">زمان باقی‌مانده تا شروع کارگاه</h3>
             <div className="flex justify-center items-center space-x-2 md:space-x-4 space-x-reverse text-gray-800">
                 <div className="text-center bg-gray-100 p-4 rounded-lg w-20 md:w-24">
                     <div className="text-4xl md:text-5xl font-bold text-blue-800">{toPersianDigits(timeLeft.days)}</div>

@@ -1,3 +1,4 @@
+
 import React, { useState } from 'react';
 import { Star } from 'lucide-react';
 
@@ -16,7 +17,7 @@ const SurveyModal: React.FC<SurveyModalProps> = ({ isOpen, onClose, onSubmit }) 
 
     const handleSubmit = () => {
         if (rating === 0) {
-            alert('لطفاً به وبینار امتیاز دهید.');
+            alert('لطفاً به کارگاه امتیاز دهید.');
             return;
         }
         onSubmit(rating, comment);
@@ -28,12 +29,12 @@ const SurveyModal: React.FC<SurveyModalProps> = ({ isOpen, onClose, onSubmit }) 
     return (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-70 backdrop-blur-sm p-4">
             <div className="bg-white rounded-xl shadow-2xl p-6 sm:p-8 w-full max-w-lg transform transition-all">
-                <h3 className="text-2xl font-bold text-gray-800 mb-2 text-center">نظرسنجی وبینار</h3>
+                <h3 className="text-2xl font-bold text-gray-800 mb-2 text-center">نظرسنجی کارگاه</h3>
                 <p className="text-center text-gray-600 mb-6">لطفاً قبل از دریافت گواهی، نظر خود را ثبت کنید.</p>
                 
                 <div className="space-y-6">
                     <div className="flex flex-col items-center">
-                        <label className="font-semibold text-gray-700 mb-2">امتیاز شما به این وبینار:</label>
+                        <label className="font-semibold text-gray-700 mb-2">امتیاز شما به این کارگاه:</label>
                         <div className="flex flex-row-reverse gap-1">
                             {[5, 4, 3, 2, 1].map((star) => (
                                 <button

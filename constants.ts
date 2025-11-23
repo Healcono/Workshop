@@ -4,8 +4,8 @@ import { WebinarConfig } from './types';
 // Configuration for dates
 // Note: Month is 0-indexed in JS Date (0 = Jan, 11 = Dec)
 // Target: 22 Azar (Saturday) which is approx Dec 13, 2025
-const WEBINAR_START = new Date(2025, 11, 13, 8, 0, 0); // Dec 13, 2025, 08:00
-const WEBINAR_END = new Date(2025, 11, 15, 11, 0, 0);   // Dec 15, 2025, 11:00 (End of 3rd day)
+const WEBINAR_START = new Date(2025, 11, 13, 9, 0, 0); // Dec 13, 2025, 09:00
+const WEBINAR_END = new Date(2025, 11, 15, 12, 0, 0);   // Dec 15, 2025, 12:00 (End of 3rd day)
 
 // Certificate available 15 mins after end
 // TEMPORARILY CHANGED FOR TESTING: Set to 1 minute ago so it is active immediately
@@ -28,4 +28,5 @@ export const LINKS = {
     gamerApp: "https://workshopgamer.netlify.app/",
     scholarIsaMohammadi: "https://scholar.google.com/citations?hl=en&user=StartHere",
     payment: "#", // Placeholder for payment link
+    poster: "#", // Placeholder for poster link
 };
