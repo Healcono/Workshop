@@ -79,25 +79,7 @@ function App() {
         </p>
         
         <div className="mt-8 flex flex-col sm:flex-row justify-center gap-4">
-          {/* Resources Link */}
-          {isWebinarOver ? (
-             <a 
-              href={LINKS.gamerApp} 
-              target="_blank" 
-              rel="noreferrer"
-              className="inline-flex items-center justify-center bg-white text-blue-900 font-bold py-3 px-8 rounded-lg hover:bg-blue-50 transition-all transform hover:scale-105 shadow-lg"
-            >
-              <ExternalLink className="ml-2 w-5 h-5" />
-              منابع کارگاه
-            </a>
-          ) : (
-            <span className="inline-flex items-center justify-center bg-gray-600 text-gray-300 font-bold py-3 px-8 rounded-lg cursor-not-allowed opacity-80 border border-gray-500">
-              <ExternalLink className="ml-2 w-5 h-5" />
-              لینک منابع (پس از پایان کارگاه)
-            </span>
-          )}
-
-          {/* Poster Download Link */}
+          {/* Poster Download Link Only */}
           <a 
             href={LINKS.poster} 
             target="_blank" 
@@ -131,7 +113,7 @@ function App() {
                     <Calendar className="w-6 h-6 text-blue-600" />
                 </div>
                 <div>
-                  <p className="font-semibold text-gray-700">شنبه ۲۲ تا دوشنبه ۲۴ آذر ماه ۱۴۰۴</p>
+                  <p className="font-semibold text-gray-700">شنبه ۶ تا دوشنبه ۸ دی ماه ۱۴۰۴</p>
                   <p className="text-sm text-gray-500 mt-1">ساعت ۹:۰۰ الی ۱۲:۰۰</p>
                 </div>
               </div>
@@ -141,7 +123,7 @@ function App() {
                 </div>
                 <div>
                   <p className="font-semibold text-gray-700">به‌صورت مجازی</p>
-                  <p className="text-sm text-gray-500">از طریق پلتفرم ادوبی کانکت</p>
+                  <p className="text-sm text-gray-500">از طریق پلتفرم BBB (BigBlueButton)</p>
                 </div>
               </div>
             </div>
@@ -156,7 +138,10 @@ function App() {
             <div className="space-y-4">
               <div className="p-4 rounded-xl bg-indigo-50 border border-indigo-100">
                 <p className="font-bold text-gray-800 text-lg">دکتر عیسی محمدی</p>
-                <p className="text-sm text-indigo-800 mt-1">استاد روش تحقیق کیفی دانشگاه تربیت مدرس</p>
+                <p className="text-sm text-indigo-800 mt-1 font-semibold">استاد روش تحقیق کیفی دانشگاه تربیت مدرس</p>
+                <p className="text-sm text-gray-700 mt-3 text-justify leading-7">
+                  دکتر عیسی محمدی از استادان برجسته پرستاری در دانشگاه تربیت مدرس است که با انتشار ده‌ها مقاله علمی و مشارکت فعال در پژوهش‌های ملی، نقش مهمی در توسعه دانش پرستاری و ارتقای کیفیت مراقبت ایفا کرده است. حوزه‌های اصلی فعالیت او شامل مراقبت‌های پرستاری، سلامت روان، سلامت زنان و تجربه زیسته بیماران است و به‌عنوان یکی از چهره‌های اثرگذار آموزش و پژوهش پرستاری در کشور شناخته می‌شود.
+                </p>
               </div>
             </div>
           </div>
@@ -250,45 +235,43 @@ function App() {
               </div>
               <button 
                 type="submit" 
-                className="w-full bg-orange-600 text-white font-bold py-3 px-4 rounded-lg hover:bg-orange-700 transition-colors text-lg shadow-md"
+                className="w-full bg-blue-600 text-white font-bold py-3 px-4 rounded-lg hover:bg-blue-700 transition-colors text-lg shadow-md"
               >
                 ثبت نام
               </button>
             </form>
 
+            {/* Participants List */}
             <div>
               <h4 className="text-lg font-semibold text-gray-800 mb-3">لیست شرکت‌کنندگان:</h4>
               <div className="max-h-48 overflow-y-auto bg-gray-50 p-3 rounded-lg border border-gray-200">
-                {participants.length === 0 ? (
-                  <p className="text-gray-500 text-center py-4">هنوز کسی ثبت‌نام نکرده است.</p>
-                ) : (
-                  <ul className="space-y-2">
-                    {participants.map((p) => (
-                      <li key={p.id} className="bg-white p-3 rounded-md shadow-sm flex justify-between items-center border border-gray-100">
-                        <span className="font-medium text-gray-700">{p.name} <span className="text-xs text-gray-500 font-normal">({p.university})</span></span>
-                        {canGetCertificate ? (
-                          <button 
-                            onClick={() => handleGetCertificateClick(p)}
-                            className="bg-blue-600 text-white text-sm font-bold py-1 px-3 rounded-md hover:bg-blue-700 transition-colors shadow-sm"
-                          >
-                            دریافت گواهی
-                          </button>
-                        ) : (
-                           <button 
-                            disabled
-                            className="bg-gray-300 text-gray-500 text-sm font-bold py-1 px-3 rounded-md cursor-not-allowed"
-                          >
-                            ...در انتظار
-                          </button>
-                        )}
+                <ul className="space-y-2 text-gray-700">
+                  {participants.length === 0 ? (
+                    <li className="text-gray-500 text-center py-2">هنوز کسی ثبت‌نام نکرده است.</li>
+                  ) : (
+                    participants.map((p) => (
+                      <li key={p.id} className="bg-white p-2 rounded-md shadow-sm flex justify-between items-center border border-gray-100">
+                        <span>{p.name} <span className="text-sm text-gray-500">({p.university})</span></span>
+                        <button 
+                          onClick={() => handleGetCertificateClick(p)}
+                          disabled={!canGetCertificate}
+                          className={`text-sm font-bold py-1 px-3 rounded-md transition-colors ${
+                            canGetCertificate 
+                              ? 'bg-blue-600 text-white hover:bg-blue-700 shadow-sm' 
+                              : 'bg-gray-300 text-gray-500 cursor-not-allowed'
+                          }`}
+                        >
+                          {canGetCertificate ? 'دریافت گواهی' : (isWebinarOver ? '...محاسبه' : '...در انتظار')}
+                        </button>
                       </li>
-                    ))}
-                  </ul>
-                )}
+                    ))
+                  )}
+                </ul>
               </div>
               {!canGetCertificate && (
-                <p className="text-sm text-blue-600 mt-3 bg-blue-50 p-2 rounded border border-blue-100">
-                  ℹ️ توجه: امکان دریافت گواهی حضور ۱۵ دقیقه بعد از پایان کارگاه فعال خواهد شد.
+                <p className="text-sm text-blue-600 mt-2 flex items-center">
+                   <Lock className="w-4 h-4 ml-1" />
+                   توجه: امکان دریافت گواهی حضور ۱۵ دقیقه بعد از پایان کارگاه فعال خواهد شد.
                 </p>
               )}
             </div>
@@ -297,8 +280,8 @@ function App() {
       </main>
 
       {/* Footer */}
-      <footer className="text-center mt-12 pt-8 border-t border-gray-200 text-gray-600">
-        <p className="text-md mb-2">در صورت نیاز به اطلاعات بیشتر، با ما در تماس باشید:</p>
+      <footer className="text-center mt-12 pt-6 border-t border-gray-200">
+        <p className="text-md mb-2 text-gray-600">در صورت نیاز به اطلاعات بیشتر، با ما در تماس باشید:</p>
         <p className="text-lg font-semibold text-gray-800" style={{ direction: 'ltr' }}>📞 021-82884546</p>
       </footer>
 
@@ -308,10 +291,11 @@ function App() {
         onClose={() => setIsSurveyOpen(false)} 
         onSubmit={handleSurveySubmit} 
       />
+      
       <CertificateModal 
+        participant={currentParticipant} 
         isOpen={isCertificateOpen} 
         onClose={() => setIsCertificateOpen(false)} 
-        participant={currentParticipant} 
       />
     </div>
   );

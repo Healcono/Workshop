@@ -72,13 +72,13 @@ const CertificateModal: React.FC<CertificateModalProps> = ({ participant, isOpen
                         
                         {/* Body Text */}
                         <p className="text-lg md:text-xl leading-10 text-center max-w-3xl text-gray-700">
-                            گواهی می‌شود <span className="font-bold text-blue-700 px-2">{participant.name}</span> از <span className="font-bold px-2">{participant.university}</span> در <b>"کارگاه سه روزه روش تحقیق کیفی (گرندد تئوری)"</b> که به مدت ۹ ساعت توسط مرکز تحقیقات سلامت و سبک زندگی دانشگاه تربیت مدرس در تاریخ <b>۲۲ الی ۲۴ آذر ماه ۱۴۰۴</b> برگزار گردید، مشارکت فعال داشته‌اند.
+                            گواهی می‌شود <span className="font-bold text-blue-700 px-2">{participant.name}</span> از <span className="font-bold px-2">{participant.university}</span> در <b>"کارگاه سه روزه روش تحقیق کیفی (گرندد تئوری)"</b> که به مدت ۹ ساعت توسط مرکز تحقیقات سلامت و سبک زندگی دانشگاه تربیت مدرس در تاریخ <b>۶ الی ۸ دی ماه ۱۴۰۴</b> برگزار گردید، مشارکت فعال داشته‌اند.
                         </p>
 
                         {/* Footer */}
                         <div className="w-full mt-auto pt-12 flex justify-between items-end px-4 sm:px-12">
                             <div className="text-center text-sm text-gray-600">
-                                <p className="font-semibold">تاریخ صدور: ۲۴ آذر ۱۴۰۴</p>
+                                <p className="font-semibold">تاریخ صدور: ۸ دی ۱۴۰۴</p>
                             </div>
                             <div className="text-center flex flex-col items-center">
                                 <img 

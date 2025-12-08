@@ -3,9 +3,9 @@ import { WebinarConfig } from './types';
 
 // Configuration for dates
 // Note: Month is 0-indexed in JS Date (0 = Jan, 11 = Dec)
-// Target: 22 Azar (Saturday) which is approx Dec 13, 2025
-const WEBINAR_START = new Date(2025, 11, 13, 9, 0, 0); // Dec 13, 2025, 09:00
-const WEBINAR_END = new Date(2025, 11, 15, 12, 0, 0);   // Dec 15, 2025, 12:00 (End of 3rd day)
+// Target: 6 Dey 1404 (Saturday) which is approx Dec 27, 2025
+const WEBINAR_START = new Date(2025, 11, 27, 9, 0, 0); // Dec 27, 2025, 09:00
+const WEBINAR_END = new Date(2025, 11, 29, 12, 0, 0);   // Dec 29, 2025, 12:00 (End of 3rd day)
 
 // Certificate available 15 mins after end
 // TEMPORARILY CHANGED FOR TESTING: Set to 1 minute ago so it is active immediately
