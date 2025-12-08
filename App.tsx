@@ -64,7 +64,7 @@ function App() {
       {/* Header */}
       <header className="bg-white rounded-xl shadow-md p-6 mb-8 flex flex-col items-center text-center">
         <img src={IMAGES.universityLogo} alt="لوگوی دانشگاه تربیت مدرس" className="w-20 h-20 object-contain mb-4" />
-        <h2 className="text-xl font-bold text-gray-800">مرکز تحقیقات سلامت و سبک زندگی</h2>
+        <h2 className="text-xl font-bold text-blue-900">مرکز تحقیقات سلامت و سبک زندگی</h2>
         <p className="text-md text-gray-600">دانشگاه تربیت مدرس</p>
         <p className="mt-2 text-lg font-semibold text-blue-700">برگزار می‌کند:</p>
       </header>
