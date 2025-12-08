@@ -138,7 +138,7 @@ function App() {
             <div className="space-y-4">
               <div className="p-4 rounded-xl bg-indigo-50 border border-indigo-100">
                 <p className="font-bold text-gray-800 text-lg">دکتر عیسی محمدی</p>
-                <p className="text-sm text-indigo-800 mt-1 font-semibold">استاد روش تحقیق کیفی دانشگاه تربیت مدرس</p>
+                <p className="text-sm text-indigo-800 mt-1 font-semibold">عضو هیات علمی دانشکده علوم پزشکی دانشگاه تربیت مدرس</p>
                 <p className="text-sm text-gray-700 mt-3 text-justify leading-7">
                   دکتر عیسی محمدی از استادان برجسته پرستاری در دانشگاه تربیت مدرس است که با انتشار ده‌ها مقاله علمی و مشارکت فعال در پژوهش‌های ملی، نقش مهمی در توسعه دانش پرستاری و ارتقای کیفیت مراقبت ایفا کرده است. حوزه‌های اصلی فعالیت او شامل مراقبت‌های پرستاری، سلامت روان، سلامت زنان و تجربه زیسته بیماران است و به‌عنوان یکی از چهره‌های اثرگذار آموزش و پژوهش پرستاری در کشور شناخته می‌شود.
                 </p>
