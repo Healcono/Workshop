@@ -27,6 +27,6 @@ export const LINKS = {
     googleMeet: "https://meet.google.com/zxu-ovth-qee",
     gamerApp: "https://workshopgamer.netlify.app/",
     scholarIsaMohammadi: "https://scholar.google.com/citations?hl=en&user=StartHere",
-    payment: "#", // Placeholder for payment link
-    poster: "#", // Placeholder for poster link
+    payment: "https://crc.modares.ac.ir/~regcrc", 
+    poster: "https://abrehamrahi.ir/o/public/qz78nNzp/",
 };

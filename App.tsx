@@ -16,7 +16,7 @@ function App() {
   const [currentParticipant, setCurrentParticipant] = useState<Participant | null>(null);
   const [canGetCertificate, setCanGetCertificate] = useState(false);
   const [isWebinarOver, setIsWebinarOver] = useState(false);
-  const [isWebinarStarted, setIsWebinarStarted] = useState(false);
+  // const [isWebinarStarted, setIsWebinarStarted] = useState(false); // Unused since button is removed
 
   // Check time periodically to enable certificate buttons
   useEffect(() => {
@@ -24,7 +24,7 @@ function App() {
       const now = new Date();
       setCanGetCertificate(now >= CONFIG.certificateAvailableTime);
       setIsWebinarOver(now >= CONFIG.endTime);
-      setIsWebinarStarted(now >= CONFIG.startTime);
+      // setIsWebinarStarted(now >= CONFIG.startTime);
     };
     checkTime();
     const interval = setInterval(checkTime, 10000); // Check every 10s
@@ -141,28 +141,10 @@ function App() {
                 </div>
                 <div>
                   <p className="font-semibold text-gray-700">به‌صورت مجازی</p>
-                  <p className="text-sm text-gray-500">از طریق پلتفرم Google Meet</p>
+                  <p className="text-sm text-gray-500">از طریق پلتفرم ادوبی کانکت</p>
                 </div>
               </div>
             </div>
-            
-            {isWebinarStarted ? (
-              <a 
-                href={LINKS.googleMeet} 
-                target="_blank" 
-                rel="noreferrer"
-                className="mt-6 w-full inline-flex justify-center items-center text-lg font-bold text-white py-3 px-8 rounded-lg transition-all transform hover:scale-105 bg-blue-600 hover:bg-blue-700 shadow-md"
-              >
-                🔗 ورود به کارگاه
-              </a>
-            ) : (
-              <span 
-                className="mt-6 w-full inline-flex justify-center items-center text-lg font-bold text-gray-500 py-3 px-8 rounded-lg bg-gray-200 cursor-not-allowed shadow-inner"
-              >
-                <Lock className="ml-2 w-5 h-5" />
-                ورود به کارگاه (فعال‌سازی: ۲۲ آذر)
-              </span>
-            )}
           </div>
 
           {/* Presenters Card */}
@@ -239,6 +221,8 @@ function App() {
                 </ul>
                 <a 
                     href={LINKS.payment} 
+                    target="_blank"
+                    rel="noreferrer"
                     className="block w-full bg-white border-2 border-orange-500 text-orange-600 font-bold py-2 px-4 rounded-lg hover:bg-orange-500 hover:text-white transition-colors text-center"
                 >
                     لینک پرداخت
@@ -252,7 +236,7 @@ function App() {
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder="نام و نام خانوادگی" 
-                  className="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none transition-shadow" 
+                  className="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none transition-shadow bg-white text-gray-900" 
                   required 
                 />
                 <input 
@@ -260,7 +244,7 @@ function App() {
                   value={university}
                   onChange={(e) => setUniversity(e.target.value)}
                   placeholder="نام دانشگاه یا سازمان" 
-                  className="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none transition-shadow" 
+                  className="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none transition-shadow bg-white text-gray-900" 
                   required 
                 />
               </div>
