@@ -8,9 +8,7 @@ const WEBINAR_START = new Date(2025, 11, 27, 9, 0, 0); // Dec 27, 2025, 09:00
 const WEBINAR_END = new Date(2025, 11, 29, 12, 0, 0);   // Dec 29, 2025, 12:00 (End of 3rd day)
 
 // Certificate available 15 mins after end
-// TEMPORARILY CHANGED FOR TESTING: Set to 1 minute ago so it is active immediately
-const CERT_AVAILABLE = new Date(Date.now() - 60000); 
-// Original logic: const CERT_AVAILABLE = new Date(WEBINAR_END.getTime() + 15 * 60000); 
+const CERT_AVAILABLE = new Date(WEBINAR_END.getTime() + 15 * 60000); 
 
 export const CONFIG: WebinarConfig = {
     startTime: WEBINAR_START,
