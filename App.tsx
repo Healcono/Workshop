@@ -1,6 +1,6 @@
 
 import React, { useState, useEffect } from 'react';
-import { Calendar, MapPin, CheckCircle, User, Award, ExternalLink, CreditCard, Lock, Download } from 'lucide-react';
+import { Calendar, MapPin, CheckCircle, User, Award, ExternalLink, CreditCard, Lock, Download, Mail } from 'lucide-react';
 import Countdown from './components/Countdown';
 import SurveyModal from './components/SurveyModal';
 import CertificateModal from './components/CertificateModal';
@@ -212,6 +212,11 @@ function App() {
                 >
                     لینک پرداخت
                 </a>
+                <div className="mt-4 text-sm text-gray-700 text-center border-t border-orange-200 pt-3">
+                    <p className="font-bold text-red-600 mb-1">توجه مهم:</p>
+                    <p>ارسال فیش پرداختی به ایمیل زیر برای دریافت لینک کلاس الزامی است:</p>
+                    <p className="font-mono font-bold text-lg mt-1 select-all" dir="ltr">hhlrctmu@gmail.com</p>
+                </div>
             </div>
 
             <form onSubmit={handleRegister} className="space-y-4 mb-8">
@@ -282,7 +287,13 @@ function App() {
       {/* Footer */}
       <footer className="text-center mt-12 pt-6 border-t border-gray-200">
         <p className="text-md mb-2 text-gray-600">در صورت نیاز به اطلاعات بیشتر، با ما در تماس باشید:</p>
-        <p className="text-lg font-semibold text-gray-800" style={{ direction: 'ltr' }}>📞 021-82884546</p>
+        <div className="flex flex-col items-center gap-2">
+            <p className="text-lg font-semibold text-gray-800" style={{ direction: 'ltr' }}>📞 021-82884546</p>
+            <p className="text-lg font-semibold text-gray-800 flex items-center justify-center gap-2" style={{ direction: 'ltr' }}>
+              <span>hhlrctmu@gmail.com</span>
+              <Mail className="w-4 h-4" />
+            </p>
+        </div>
       </footer>
 
       {/* Modals */}

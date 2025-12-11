@@ -26,5 +26,5 @@ export const LINKS = {
     gamerApp: "https://workshopgamer.netlify.app/",
     scholarIsaMohammadi: "https://scholar.google.com/citations?hl=en&user=StartHere",
     payment: "https://crc.modares.ac.ir/~regcrc", 
-    poster: "https://abrehamrahi.ir/o/public/qz78nNzp/",
+    poster: "https://abrehamrahi.ir/o/public/1AkYh1fA/",
 };
