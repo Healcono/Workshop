@@ -271,7 +271,7 @@ function App() {
                   type="submit" 
                   className="w-full bg-blue-600 text-white font-bold py-3 px-4 rounded-lg hover:bg-blue-700 transition-colors text-lg shadow-md"
                 >
-                  ثبت نام نهایی
+                  ثبت نام و دریافت گواهی
                 </button>
               </form>
             ) : (
