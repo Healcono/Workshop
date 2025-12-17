@@ -1,6 +1,6 @@
 
 import React, { useState, useEffect } from 'react';
-import { Calendar, MapPin, CheckCircle, User, Award, ExternalLink, CreditCard, Lock, Download, Mail } from 'lucide-react';
+import { Calendar, MapPin, CheckCircle, User, Award, ExternalLink, CreditCard, Lock, Download, Mail, MessageSquareText } from 'lucide-react';
 import Countdown from './components/Countdown';
 import SurveyModal from './components/SurveyModal';
 import CertificateModal from './components/CertificateModal';
@@ -16,7 +16,6 @@ function App() {
   const [currentParticipant, setCurrentParticipant] = useState<Participant | null>(null);
   const [canGetCertificate, setCanGetCertificate] = useState(false);
   const [isWebinarOver, setIsWebinarOver] = useState(false);
-  // const [isWebinarStarted, setIsWebinarStarted] = useState(false); // Unused since button is removed
 
   // Check time periodically to enable certificate buttons
   useEffect(() => {
@@ -24,7 +23,6 @@ function App() {
       const now = new Date();
       setCanGetCertificate(now >= CONFIG.certificateAvailableTime);
       setIsWebinarOver(now >= CONFIG.endTime);
-      // setIsWebinarStarted(now >= CONFIG.startTime);
     };
     checkTime();
     const interval = setInterval(checkTime, 10000); // Check every 10s
@@ -79,7 +77,6 @@ function App() {
         </p>
         
         <div className="mt-8 flex flex-col sm:flex-row justify-center gap-4">
-          {/* Poster Download Link Only */}
           <a 
             href={LINKS.poster} 
             target="_blank" 
@@ -137,10 +134,19 @@ function App() {
             </h3>
             <div className="space-y-4">
               <div className="p-4 rounded-xl bg-indigo-50 border border-indigo-100">
-                <p className="font-bold text-gray-800 text-lg">دکتر عیسی محمدی</p>
-                <p className="text-sm text-indigo-800 mt-1 font-semibold">عضو هیات علمی دانشکده علوم پزشکی دانشگاه تربیت مدرس</p>
-                <p className="text-sm text-gray-700 mt-3 text-justify leading-7">
-                  دکتر عیسی محمدی از استادان برجسته پرستاری در دانشگاه تربیت مدرس است که با انتشار ده‌ها مقاله علمی و مشارکت فعال در پژوهش‌های ملی، نقش مهمی در توسعه دانش پرستاری و ارتقای کیفیت مراقبت ایفا کرده است. حوزه‌های اصلی فعالیت او شامل مراقبت‌های پرستاری، سلامت روان، سلامت زنان و تجربه زیسته بیماران است و به‌عنوان یکی از چهره‌های اثرگذار آموزش و پژوهش پرستاری در کشور شناخته می‌شود.
+                <div className="flex flex-col sm:flex-row items-center gap-4 mb-3">
+                  <img 
+                    src={IMAGES.drMohammadi} 
+                    alt="دکتر عیسی محمدی" 
+                    className="w-24 h-24 rounded-full object-cover border-4 border-white shadow-md"
+                  />
+                  <div className="text-center sm:text-right">
+                    <p className="font-bold text-gray-800 text-lg">دکتر عیسی محمدی</p>
+                    <p className="text-sm text-indigo-800 mt-1 font-semibold">عضو هیات علمی دانشگاه تربیت مدرس</p>
+                  </div>
+                </div>
+                <p className="text-sm text-gray-700 text-justify leading-7">
+                  دکتر عیسی محمدی از استادان برجسته پرستاری در دانشگاه تربیت مدرس است که با انتشار ده‌ها مقاله علمی و مشارکت فعال در پژوهش‌های ملی، نقش مهمی در توسعه دانش پرستاری و ارتقای کیفیت مراقبت ایفا کرده است. حوزه‌های اصلی فعالیت او شامل مراقبت‌های پرستاری، سلامت روان و تجربه زیسته بیماران است.
                 </p>
               </div>
             </div>
@@ -171,7 +177,7 @@ function App() {
                 <div>
                     <span className="font-bold block text-gray-800">۲. فرایند گردآوری و مدیریت داده‌ها در مطالعات گراندد تئوری</span>
                     <span className="text-sm text-gray-600 block mt-1 leading-relaxed">
-                        (مصاحبه عمیق، مشاهده، نمونه‌گیری نظری، اشباع نظری، مستندسازی)
+                        (مصاحبه عمیق، مشاهده، نمونه‌گیری نظری، اشباع نظری)
                     </span>
                 </div>
               </li>
@@ -180,20 +186,40 @@ function App() {
                 <div>
                     <span className="font-bold block text-gray-800">۳. تحلیل داده‌ها و تولید نظریه</span>
                     <span className="text-sm text-gray-600 block mt-1 leading-relaxed">
-                        (شناسایی مقوله‌ها، ساخت مدل مفهومی، یکپارچه‌سازی یافته‌ها و نوشتن روایت نظری)
+                        (شناسایی مقوله‌ها، ساخت مدل مفهومی، یکپارچه‌سازی یافته‌ها)
                     </span>
                 </div>
               </li>
             </ul>
           </div>
 
-          {/* Registration Card */}
+          {/* Registration & Feedback Card */}
           <div className="bg-white p-6 rounded-xl shadow-md transition-all hover:translate-y-[-5px] hover:shadow-xl border-t-4 border-orange-500">
             <h3 className="flex items-center font-bold text-xl text-gray-800 mb-4 pb-2 border-b border-gray-100">
               <Award className="ml-2 text-orange-500" />
-              ثبت نام و دریافت گواهی حضور
+              ثبت نام و نظرسنجی نهایی
             </h3>
             
+            {/* Feedback Link (Prominent Section) */}
+            <div className="mb-8 p-5 bg-teal-50 border-2 border-teal-200 rounded-xl">
+                <div className="flex items-center mb-3">
+                  <MessageSquareText className="w-6 h-6 text-teal-600 ml-2" />
+                  <h4 className="font-bold text-teal-900 text-lg">نظرسنجی نهایی کارگاه</h4>
+                </div>
+                <p className="text-teal-800 mb-4 text-sm leading-6">
+                  لطفاً پس از پایان کارگاه، با کلیک بر روی دکمه زیر، نظرات خود را جهت بهبود کیفیت دوره‌های آتی ثبت نمایید.
+                </p>
+                <a 
+                  href={LINKS.externalSurvey}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center justify-center w-full bg-teal-600 text-white font-bold py-3 px-6 rounded-lg hover:bg-teal-700 transition-colors shadow-md"
+                >
+                  <ExternalLink className="ml-2 w-4 h-4" />
+                  ورود به فرم نظرسنجی
+                </a>
+            </div>
+
             {/* Cost & Payment Info */}
             <div className="bg-orange-50 p-4 rounded-xl border border-orange-100 mb-6">
                 <h4 className="font-bold text-gray-800 mb-3 flex items-center">

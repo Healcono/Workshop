@@ -19,6 +19,7 @@ export const CONFIG: WebinarConfig = {
 export const IMAGES = {
     universityLogo: "https://abrehamrahi.ir/o/public/Ldn9iB7s/",
     signature: "https://abrehamrahi.ir/o/public/w3fRo68h/",
+    drMohammadi: "https://abrehamrahi.ir/o/public/zjOsNZKi/",
 };
 
 export const LINKS = {
@@ -27,4 +28,5 @@ export const LINKS = {
     scholarIsaMohammadi: "https://scholar.google.com/citations?hl=en&user=StartHere",
     payment: "https://crc.modares.ac.ir/~regcrc", 
     poster: "https://abrehamrahi.ir/o/public/1AkYh1fA/",
+    externalSurvey: "https://forms.office.com/Pages/ResponsePage.aspx?id=DQSIkWdsW0yxEjajBLZtrQAAAAAAAAAAAAN__j_n5OFUNEszTDFYSldKUlRDS1A0VzdJT0QwQUY2SS4u",
 };
