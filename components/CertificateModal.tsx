@@ -35,12 +35,14 @@ const CertificateModal: React.FC<CertificateModalProps> = ({ participant, isOpen
         if (!certRef.current) return;
         try {
             const canvas = await html2canvas(certRef.current, { 
-                scale: 3, // Higher quality
-                useCORS: true, // Critical for loading external images like signature
+                scale: 2, // Good quality
+                useCORS: true, 
                 allowTaint: true,
                 backgroundColor: '#ffffff',
                 logging: false,
-                imageTimeout: 15000, // Wait longer for images
+                imageTimeout: 15000,
+                // Force dimensions to ensure desktop layout capture even on mobile
+                windowWidth: 1200, 
             });
             const link = document.createElement('a');
             link.download = `certificate-${participant.name}.png`;
@@ -56,16 +58,19 @@ const CertificateModal: React.FC<CertificateModalProps> = ({ participant, isOpen
         if (!certRef.current) return;
         try {
             const canvas = await html2canvas(certRef.current, { 
-                scale: 3, 
+                scale: 2, 
                 useCORS: true,
                 allowTaint: true,
                 backgroundColor: '#ffffff',
                 imageTimeout: 15000,
+                windowWidth: 1200,
             });
             const imgData = canvas.toDataURL('image/png');
-            // A4 landscape size approx
-            const pdf = new jsPDF({ orientation: 'landscape', unit: 'px', format: [canvas.width, canvas.height] });
-            pdf.addImage(imgData, 'PNG', 0, 0, canvas.width, canvas.height);
+            // A4 landscape size approx (297mm x 210mm)
+            const pdf = new jsPDF({ orientation: 'landscape', unit: 'mm', format: 'a4' });
+            const pdfWidth = pdf.internal.pageSize.getWidth();
+            const pdfHeight = pdf.internal.pageSize.getHeight();
+            pdf.addImage(imgData, 'PNG', 0, 0, pdfWidth, pdfHeight);
             pdf.save(`certificate-${participant.name}.pdf`);
         } catch (error) {
             console.error("Error generating PDF:", error);
@@ -75,81 +80,92 @@ const CertificateModal: React.FC<CertificateModalProps> = ({ participant, isOpen
 
     return (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-70 backdrop-blur-sm p-4 overflow-y-auto">
-            <div className="relative w-full max-w-4xl">
+            {/* Added overflow-x-auto to allow scrolling on mobile while keeping certificate fixed width */}
+            <div className="relative w-full max-w-6xl overflow-x-auto text-center">
                 
-                {/* Certificate Container */}
+                {/* Certificate Container - FIXED SIZE to prevent jumbled lines on resize */}
                 <div 
                     id="certificate-container" 
                     ref={certRef}
-                    className="bg-white text-slate-800 p-4 relative shadow-2xl mx-auto flex flex-col"
-                    style={{ aspectRatio: '1.414 / 1', border: '1px solid #e2e8f0' }}
+                    className="bg-white text-slate-800 relative shadow-2xl mx-auto flex flex-col items-center select-none"
+                    style={{ 
+                        width: '1000px', 
+                        height: '707px', // Aspect ratio ~1.414 (A4 Landscape)
+                        minWidth: '1000px',
+                        padding: '0'
+                    }}
                 >
                     {/* Inner Border Decoration */}
-                    <div className="absolute top-[15px] left-[15px] right-[15px] bottom-[15px] border-4 border-double border-slate-300 pointer-events-none z-10"></div>
+                    <div className="absolute inset-[20px] border-[3px] border-double border-slate-300 pointer-events-none z-10"></div>
                     
-                    {/* Corner Decorations (Optional visual flair) */}
-                    <div className="absolute top-[12px] left-[12px] w-8 h-8 border-t-4 border-l-4 border-blue-800 z-10"></div>
-                    <div className="absolute top-[12px] right-[12px] w-8 h-8 border-t-4 border-r-4 border-blue-800 z-10"></div>
-                    <div className="absolute bottom-[12px] left-[12px] w-8 h-8 border-b-4 border-l-4 border-blue-800 z-10"></div>
-                    <div className="absolute bottom-[12px] right-[12px] w-8 h-8 border-b-4 border-r-4 border-blue-800 z-10"></div>
+                    {/* Corner Decorations */}
+                    <div className="absolute top-[18px] left-[18px] w-6 h-6 border-t-[3px] border-l-[3px] border-blue-900 z-10"></div>
+                    <div className="absolute top-[18px] right-[18px] w-6 h-6 border-t-[3px] border-r-[3px] border-blue-900 z-10"></div>
+                    <div className="absolute bottom-[18px] left-[18px] w-6 h-6 border-b-[3px] border-l-[3px] border-blue-900 z-10"></div>
+                    <div className="absolute bottom-[18px] right-[18px] w-6 h-6 border-b-[3px] border-r-[3px] border-blue-900 z-10"></div>
 
-                    <div className="relative z-20 flex flex-col items-center h-full justify-between p-10 md:p-14">
+                    {/* Content Wrapper */}
+                    <div className="relative z-20 flex flex-col h-full w-full px-20 py-12 justify-between">
                         
-                        {/* Header Section: Logo & Letter Info */}
-                        <div className="w-full flex justify-between items-start mb-6">
-                            {/* Letter Number (Top Left) */}
-                            <div className="text-left font-sans text-sm md:text-base font-bold text-gray-800 leading-7">
+                        {/* Header Section */}
+                        <div className="w-full flex justify-between items-start">
+                            {/* Letter Info (Left) */}
+                            <div className="text-right font-sans text-sm font-bold text-gray-700 leading-6 w-1/3">
                                 <p>تاریخ: {certDetails.date}</p>
                                 <p>شماره: {certDetails.number}</p>
                                 <p>پیوست: ندارد</p>
                             </div>
 
-                            {/* Logo (Top Right/Center visually handled by flex) */}
+                            {/* Logo (Center - Positioned Absolute) */}
                             <div className="absolute left-1/2 transform -translate-x-1/2 top-10">
                                 <img 
                                     src={IMAGES.universityLogo} 
-                                    alt="لوگوی دانشگاه تربیت مدرس" 
-                                    className="w-20 h-20 md:w-24 md:h-24 object-contain" 
+                                    alt="لوگوی دانشگاه" 
+                                    className="w-20 h-20 object-contain" 
                                     crossOrigin="anonymous" 
                                 />
                             </div>
+
+                             {/* Spacer for symmetry */}
+                            <div className="w-1/3"></div>
                         </div>
 
                         {/* Title */}
-                        <div className="text-center mt-12 mb-6">
-                             <h2 className="text-xl font-bold text-gray-600 mb-2 font-formal">مرکز تحقیقات سلامت و سبک زندگی دانشگاه تربیت مدرس</h2>
-                             <h1 className="font-formal text-3xl md:text-5xl text-blue-900 font-extrabold tracking-wide">گواهی شرکت در کارگاه</h1>
+                        <div className="text-center mt-6">
+                             <h2 className="text-lg font-bold text-gray-500 font-formal mb-2">مرکز تحقیقات سلامت و سبک زندگی دانشگاه تربیت مدرس</h2>
+                             <h1 className="font-formal text-4xl text-blue-900 font-extrabold tracking-wide">گواهی شرکت در کارگاه</h1>
                         </div>
                         
                         {/* Body Text */}
-                        <div className="w-full px-4 md:px-12">
-                            <p className="text-lg md:text-2xl leading-loose text-justify text-gray-800 font-formal" style={{ direction: 'rtl', textAlignLast: 'center' }}>
-                                بدینوسیله گواهی می‌شود سرکار خانم/جناب آقای <span className="font-bold text-blue-800 border-b-2 border-dotted border-blue-300 px-2 inline-block min-w-[150px] text-center">{participant.name}</span> از <span className="font-bold text-gray-900 px-1">{participant.university}</span>؛ 
+                        <div className="w-full mt-4">
+                            <p className="text-xl leading-[2.8] text-justify font-formal text-gray-800" style={{ direction: 'rtl', textAlignLast: 'center' }}>
+                                بدینوسیله گواهی می‌شود سرکار خانم/جناب آقای <span className="font-bold text-blue-800 border-b-2 border-dotted border-blue-300 px-3 inline-block min-w-[180px] text-center">{participant.name}</span> از <span className="font-bold text-gray-900 px-2">{participant.university}</span>؛ 
                                 در <b>"کارگاه تخصصی سه روزه روش تحقیق کیفی (گرندد تئوری)"</b> که به مدت ۹ ساعت آموزشی در تاریخ <b>۶ الی ۸ دی ماه ۱۴۰۴</b> توسط این مرکز برگزار گردید، حضور فعال داشته‌اند.
                             </p>
                         </div>
 
                         {/* Footer: Signatures */}
-                        <div className="w-full mt-auto pt-8 flex justify-between items-end px-8 md:px-16">
-                            <div className="text-center w-1/3">
-                                {/* Optional: Add a QR code placeholder or second signature here if needed later */}
-                            </div>
+                        <div className="w-full flex justify-between items-end mt-4 px-8">
+                            {/* Left Side (Empty or QR) */}
+                            <div className="w-1/3 text-center"></div>
                             
-                            <div className="text-center flex flex-col items-center w-1/3 relative">
-                                {/* Signature Image - Optimized for loading */}
-                                <div className="h-24 flex items-end justify-center mb-2 relative w-full">
+                            {/* Center/Right Side (Signature) */}
+                            <div className="w-1/3 flex flex-col items-center relative">
+                                {/* Signature Image */}
+                                <div className="h-20 w-full flex items-end justify-center mb-[-15px] z-20">
                                     <img 
                                         src={IMAGES.signature} 
                                         alt="امضا" 
-                                        className="h-full object-contain max-w-full"
+                                        className="h-full object-contain"
                                         style={{ mixBlendMode: 'multiply' }} 
                                         crossOrigin="anonymous"
                                     />
                                 </div>
-                                <div className="border-t-2 border-gray-400 w-full pt-2">
-                                    <p className="font-bold text-base md:text-lg text-gray-900 font-formal">دکتر عیسی محمدی</p>
-                                    <p className="text-xs md:text-sm text-gray-600 font-bold">رییس مرکز تحقیقات سلامت و سبک زندگی</p>
-                                    <p className="text-xs text-gray-500 mt-1">دانشگاه تربیت مدرس</p>
+                                {/* Name and Title */}
+                                <div className="border-t-2 border-gray-400 w-48 pt-2 text-center z-30 bg-white/0">
+                                    <p className="font-bold text-base text-gray-900 font-formal">دکتر عیسی محمدی</p>
+                                    <p className="text-xs font-bold text-gray-600">رییس مرکز تحقیقات سلامت و سبک زندگی</p>
+                                    <p className="text-[10px] text-gray-500 mt-0.5">دانشگاه تربیت مدرس</p>
                                 </div>
                             </div>
                         </div>
@@ -157,22 +173,22 @@ const CertificateModal: React.FC<CertificateModalProps> = ({ participant, isOpen
                 </div>
 
                 {/* Action Buttons */}
-                <div className="mt-6 flex flex-col sm:flex-row gap-4 justify-center">
+                <div className="mt-8 mb-4 flex flex-col sm:flex-row gap-4 justify-center items-center sticky left-0 right-0">
                     <button 
                         onClick={handleDownloadPNG} 
-                        className="bg-blue-600 text-white font-bold py-3 px-8 rounded-xl hover:bg-blue-700 transition-colors shadow-lg flex items-center justify-center gap-2"
+                        className="bg-blue-600 text-white font-bold py-2.5 px-6 rounded-lg hover:bg-blue-700 transition-colors shadow-md flex items-center gap-2 text-sm"
                     >
                          دانلود فایل (PNG)
                     </button>
                     <button 
                         onClick={handleDownloadPDF} 
-                        className="bg-red-600 text-white font-bold py-3 px-8 rounded-xl hover:bg-red-700 transition-colors shadow-lg flex items-center justify-center gap-2"
+                        className="bg-red-600 text-white font-bold py-2.5 px-6 rounded-lg hover:bg-red-700 transition-colors shadow-md flex items-center gap-2 text-sm"
                     >
                          دانلود فایل (PDF)
                     </button>
                     <button 
                         onClick={onClose} 
-                        className="bg-gray-200 text-gray-700 font-bold py-3 px-8 rounded-xl hover:bg-gray-300 transition-colors shadow-sm"
+                        className="bg-gray-200 text-gray-700 font-bold py-2.5 px-6 rounded-lg hover:bg-gray-300 transition-colors text-sm"
                     >
                         بستن
                     </button>
