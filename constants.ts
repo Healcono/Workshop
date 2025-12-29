@@ -7,8 +7,8 @@ import { WebinarConfig } from './types';
 const WEBINAR_START = new Date(2025, 11, 27, 9, 0, 0); // Dec 27, 2025, 09:00
 const WEBINAR_END = new Date(2025, 11, 29, 12, 0, 0);   // Dec 29, 2025, 12:00 (End of 3rd day)
 
-// Certificate available 15 mins after end
-const CERT_AVAILABLE = new Date(WEBINAR_END.getTime() + 15 * 60000); 
+// Certificate available immediately (enabled as requested)
+const CERT_AVAILABLE = new Date(Date.now() - 1000); 
 
 export const CONFIG: WebinarConfig = {
     startTime: WEBINAR_START,
