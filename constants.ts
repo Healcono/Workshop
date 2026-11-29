@@ -29,4 +29,5 @@ export const LINKS = {
     payment: "https://crc.modares.ac.ir/~regcrc", 
     poster: "https://abrehamrahi.ir/o/public/1AkYh1fA/",
     externalSurvey: "https://forms.office.com/Pages/ResponsePage.aspx?id=DQSIkWdsW0yxEjajBLZtrQAAAAAAAAAAAAN__j_n5OFUNEszTDFYSldKUlRDS1A0VzdJT0QwQUY2SS4u",
+    website: "https://crc.modares.ac.ir/crc",
 };

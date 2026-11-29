@@ -1,6 +1,6 @@
 
 import React, { useState, useEffect } from 'react';
-import { Calendar, MapPin, CheckCircle, User, Award, ExternalLink, CreditCard, Lock, Download, Mail, MessageSquareText, UserCheck, Phone, Info } from 'lucide-react';
+import { Calendar, MapPin, CheckCircle, User, Award, ExternalLink, CreditCard, Lock, Download, Mail, MessageSquareText, UserCheck, Phone, Info, Globe } from 'lucide-react';
 import Countdown from './components/Countdown';
 import SurveyModal from './components/SurveyModal';
 import CertificateModal from './components/CertificateModal';
@@ -253,7 +253,7 @@ function App() {
               <div className="bg-blue-100 p-2 rounded-full text-blue-600">
                 <Info size={20} />
               </div>
-              <p className="text-gray-600 text-sm font-medium">پشتیبانی و سوالات ثبت‌نام:</p>
+              <p className="text-gray-600 text-sm font-medium">ارتباط با ما و پشتیبانی:</p>
             </div>
             
             <div className="flex flex-wrap justify-center gap-4 sm:gap-8">
@@ -269,6 +269,13 @@ function App() {
                   <Mail size={18} className="text-gray-500 group-hover:text-blue-600" />
                 </div>
                 <span className="font-bold text-gray-700 group-hover:text-blue-900 text-sm">hhlrctmu@gmail.com</span>
+              </a>
+
+              <a href={LINKS.website} target="_blank" rel="noreferrer" className="group flex items-center gap-2 hover:text-blue-600 transition-colors">
+                <div className="bg-gray-50 group-hover:bg-blue-50 p-2 rounded-lg transition-colors">
+                  <Globe size={18} className="text-gray-500 group-hover:text-blue-600" />
+                </div>
+                <span className="font-bold text-gray-700 group-hover:text-blue-900 text-sm" dir="ltr">crc.modares.ac.ir/crc</span>
               </a>
             </div>
           </div>

@@ -1,5 +1,6 @@
 {
   "name": "Webinar Platform",
   "description": "A webinar landing page with registration, countdown timer, and automated certificate generation based on the GAMER Statement workshop.",
-  "requestFramePermissions": []
+  "requestFramePermissions": [],
+  "majorCapabilities": []
 }
