@@ -143,10 +143,42 @@ a.plate:focus-visible{outline:3px solid var(--gold-line);outline-offset:3px}
 .chip[aria-pressed="true"] .chip-soon{background:rgba(255,255,255,.2);color:inherit}
 .soon-box{display:flex;flex-direction:column;align-items:center;gap:6px;padding:48px 16px;text-align:center}
 .soon-box b{font-size:1.4rem;color:var(--accent)}
+
+/* motion */
+.hero{background-size:220% 220%;animation:heroShift 26s ease-in-out infinite alternate}
+@keyframes heroShift{from{background-position:0% 30%}to{background-position:100% 70%}}
+#fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes popIn{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
+@keyframes certIn{0%{opacity:0;transform:scale(.965) translateY(10px);filter:blur(4px)}100%{opacity:1;transform:none;filter:none}}
+@keyframes certGlow{0%{box-shadow:0 0 0 0 rgba(195,146,27,.55),0 4px 18px rgba(0,0,0,.18)}100%{box-shadow:0 0 0 22px rgba(195,146,27,0),0 4px 18px rgba(0,0,0,.18)}}
+.hero .plate{animation:popIn .7s cubic-bezier(.2,.8,.2,1) both}
+.hero h1{animation:fadeUp .7s .1s cubic-bezier(.2,.8,.2,1) both}
+.hero .eyebrow{animation:fadeUp .7s both}
+.stat{animation:fadeUp .7s both;transition:transform .25s,background .25s}
+.stat:nth-child(1){animation-delay:.2s}.stat:nth-child(2){animation-delay:.3s}.stat:nth-child(3){animation-delay:.4s}
+.stat:hover{transform:translateY(-3px);background:rgba(255,255,255,.16)}
+.card.enter{animation:fadeUp .6s calc(var(--i)*90ms) cubic-bezier(.2,.8,.2,1) both}
+.card{transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s,border-color .3s}
+.card:hover{transform:translateY(-5px);box-shadow:0 14px 34px rgba(20,63,34,.18);border-color:var(--gold-line)}
+.poster img{transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.card:hover .poster img{transform:scale(1.045)}
+.tab{transition:color .25s,border-color .25s,background .25s}
+.tab:hover{color:var(--accent)}
+.chip{transition:background .25s,color .25s,border-color .25s,transform .2s}
+.chip:hover{transform:translateY(-2px);border-color:var(--gold-line)}
+.btn{transition:transform .2s,filter .2s,box-shadow .2s,border-color .2s}
+.btn:hover:not([disabled]){transform:translateY(-2px);box-shadow:0 6px 14px rgba(20,63,34,.2)}
+.btn:active:not([disabled]){transform:scale(.97)}
+.swap{animation:fadeUp .45s cubic-bezier(.2,.8,.2,1) both}
+#prev-img.reveal{animation:certIn .8s cubic-bezier(.2,.8,.2,1) both,certGlow 1.4s .5s ease-out 1}
+.msg{animation:fadeUp .35s both}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 
 <div id="app" dir="rtl" lang="fa">
   <header class="hero">
+    <canvas id="fx" aria-hidden="true"></canvas>
     <div class="wrap">
       <a class="plate" href="mailto:hrctmu@modares.ac.ir" title="ارسال ایمیل به مرکز: hrctmu@modares.ac.ir" aria-label="ارسال ایمیل به مرکز پژوهشی سلامت و سبک زندگی"><img src="img/logo-center.png" alt="لوگوی مرکز پژوهشی سلامت و سبک زندگی"></a>
       <div class="hero-text">
@@ -294,9 +326,10 @@ function currentView(){ const v = location.hash.replace('#',''); return VIEWS.in
 function showView(){
   const v = currentView();
   for (const name of VIEWS){
-    const sec = $('#view-'+name); if (sec) sec.hidden = name!==v;
+    const sec = $('#view-'+name); if (sec) { const was=sec.hidden; sec.hidden = name!==v; if(was && name===v && S.viewShown){ sec.classList.remove('swap'); void sec.offsetWidth; sec.classList.add('swap'); } }
     const t = $('#tab-'+name); if (t) t.setAttribute('aria-selected', String(name===v));
   }
+  S.viewShown = true;
   if (v==='certificate') ensureSample();
   if (v==='admin') Admin.open();
 }
@@ -313,6 +346,12 @@ function renderStats(){
     h('div',{class:'stat'},h('b',{},fa(hrs)),h('span',{},'ساعت آموزش')),
     ...(people ? [h('div',{class:'stat'},h('b',{},fa(people)),h('span',{},'شرکت‌کننده'))] : [])
   );
+  if (!S.statsShown && !matchMedia('(prefers-reduced-motion: reduce)').matches){
+    S.statsShown = true;
+    box.querySelectorAll('b').forEach(b=>{ const target=+en(b.textContent)||0, t0=performance.now(); const dur=1100;
+      const tick=t=>{ const k=Math.min(1,(t-t0)/dur), e=1-Math.pow(1-k,3); b.textContent=fa(Math.round(target*e)); if(k<1) requestAnimationFrame(tick); else b.textContent=fa(target); };
+      b.textContent=fa(0); requestAnimationFrame(tick); });
+  }
 }
 function renderFilters(){
   const groups = [...new Set([...S.workshops.map(w=>w.group).filter(Boolean), ...SOON_GROUPS])];
@@ -323,7 +362,7 @@ function renderFilters(){
   );
   box.hidden = groups.length < 2;
 }
-function card(w){
+function card(w,i=-1){
   const st = statusOf(w);
   const src = posterSrc(w);
   const poster = h('button',{class:'poster',type:'button','aria-label':'مشاهده پوستر '+w.title,onclick:()=>openLightbox(src)},
@@ -331,7 +370,7 @@ function card(w){
     h('span',{class:'pill '+(st==='today'?'today':st==='soon'?'soon':'')}, st==='today'?'امروز':st==='soon'?'به‌زودی':'برگزار شد'));
   const meta = [['تاریخ',w.date],['ساعت',w.time?w.time+(w.hours?` (${fa(w.hours)} ساعت)`:''):(w.hours?fa(w.hours)+' ساعت':'')],['شیوه',[w.mode,w.platform].filter(Boolean).join('، ')]].filter(r=>r[1]);
   const canCert = w.certs && st!=='soon';
-  return h('article',{class:'card'}, poster,
+  return h('article',{class:'card'+(i>=0?' enter':''),style:i>=0?`--i:${i}`:''}, poster,
     h('div',{class:'card-body'},
       h('div',{class:'kind'}, w.kind||'کارگاه'),
       h('h3',{},w.title),
@@ -346,8 +385,9 @@ function card(w){
 }
 function renderGrid(){
   const list = S.workshops.filter(w=>S.filter==='all'||w.group===S.filter).sort(byDate);
+  const first = !S.gridShown && list.length>0; if(list.length) S.gridShown=true;
   const soon = !list.length && S.filter!=='all';
-  $('#grid').replaceChildren(...(list.length ? list.map(card) : [soon
+  $('#grid').replaceChildren(...(list.length ? list.map((w,i)=>card(w,first?i:-1)) : [soon
     ? h('div',{class:'empty soon-box',style:'grid-column:1/-1'},h('b',{},'به‌زودی'),h('span',{},`کارگاه‌های گروه «${S.filter}» به‌زودی در همین‌جا اعلام می‌شود.`))
     : h('div',{class:'empty',style:'grid-column:1/-1'},'هنوز کارگاهی ثبت نشده است.')]));
 }
@@ -468,7 +508,7 @@ async function showCanvas(cv, {caption, number, sample}){
   const blob = await toBlob(cv);
   if (objUrl) URL.revokeObjectURL(objUrl);
   objUrl = URL.createObjectURL(blob);
-  $('#prev-img').src = objUrl;
+  const pi=$('#prev-img'); pi.src = objUrl; pi.classList.remove('reveal'); if(!sample){ void pi.offsetWidth; pi.classList.add('reveal'); }
   $('#prev-cap').textContent = caption; $('#prev-num').textContent = number||'';
   $('#prev-actions').hidden = !!sample; $('#prev-hint').hidden = !!sample;
   return blob;
@@ -624,6 +664,25 @@ const Admin = (() => {
     try{ await S.db.doc('workshops/'+w.id).delete(); }catch{}
   }
   return { open(){ if(!built) build(); }, refresh };
+})();
+
+/* ---------- hero motion ---------- */
+(function(){
+  const cv=$('#fx'); if(!cv) return; const ctx=cv.getContext('2d'); const hero=cv.parentElement;
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches; let W=0,H=0,nodes=[],raf=0,dpr=1;
+  function size(){ dpr=Math.min(2,devicePixelRatio||1); W=hero.clientWidth; H=hero.clientHeight; cv.width=W*dpr; cv.height=H*dpr; ctx.setTransform(dpr,0,0,dpr,0,0);
+    const n=Math.max(18,Math.min(46,Math.round(W*H/9000))); nodes=Array.from({length:n},()=>({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.28,vy:(Math.random()-.5)*.28,r:1+Math.random()*1.6})); }
+  function frame(){
+    ctx.clearRect(0,0,W,H); const L=150;
+    for(const a of nodes){ if(!reduce){ a.x+=a.vx; a.y+=a.vy; if(a.x<0||a.x>W) a.vx*=-1; if(a.y<0||a.y>H) a.vy*=-1; } }
+    for(let i=0;i<nodes.length;i++){ const a=nodes[i];
+      for(let j=i+1;j<nodes.length;j++){ const b=nodes[j], d=Math.hypot(a.x-b.x,a.y-b.y); if(d<L){ ctx.strokeStyle=`rgba(231,200,115,${.32*(1-d/L)})`; ctx.lineWidth=1; ctx.beginPath(); ctx.moveTo(a.x,a.y); ctx.lineTo(b.x,b.y); ctx.stroke(); } }
+      ctx.fillStyle='rgba(231,200,115,.55)'; ctx.beginPath(); ctx.arc(a.x,a.y,a.r,0,7); ctx.fill(); }
+    if(!reduce) raf=requestAnimationFrame(frame);
+  }
+  size(); frame();
+  new ResizeObserver(()=>{ size(); if(reduce) frame(); }).observe(hero);
+  document.addEventListener('visibilitychange',()=>{ if(reduce) return; cancelAnimationFrame(raf); if(!document.hidden) raf=requestAnimationFrame(frame); });
 })();
 
 /* ---------- boot ---------- */
