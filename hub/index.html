@@ -308,6 +308,7 @@ const SEED = {
       speakers:[{name:'دکتر فضل‌الله احمدی',role:'استاد گروه پرستاری'},{name:'دکتر شاداب شاه‌علی',role:'دانشیار گروه بهداشت باروری'}],
       date:'۲۴ آذر ۱۴۰۵', sort:14050924, time:'۹ تا ۱۲', hours:3, mode:'مجازی', platform:'',
       note:'ثبت‌نام و اطلاعات بیشتر: پیام در بله به @azad_mahya. تخفیف ویژه برای دانشجویان و اعضای هیئت علمی دانشگاه تربیت مدرس.',
+      evalUrl:'https://docs.google.com/forms/d/e/1FAIpQLSeJV_pnzRaPwfnLnznozr3pGcvKbVELics4XwUW0r3LOyeuWA/viewform',
       poster:'posters/p1.jpg', certs:true, count:0 },
     { id:'w1405-03', no:3, kind:'کارگاه', title:'اصول و فنون نگارش پروپوزال', subtitle:'مخاطبان: دانشجویان مقطع کارشناسی ارشد',
       group:'سلامت سالمندی',
@@ -375,6 +376,7 @@ function renderFilters(){
   );
   box.hidden = groups.length < 2;
 }
+const httpsUrl = u => { try{ const x=new URL(String(u||'').trim()); return x.protocol==='https:'?x.href:''; }catch{ return ''; } };
 function card(w,i=-1){
   const st = statusOf(w);
   const src = posterSrc(w);
@@ -383,6 +385,7 @@ function card(w,i=-1){
     h('span',{class:'pill '+(st==='today'?'today':st==='soon'?'soon':'')}, st==='today'?'امروز':st==='soon'?'به‌زودی':'برگزار شد'));
   const meta = [['تاریخ',w.date],['ساعت',w.time?w.time+(w.hours?` (${fa(w.hours)} ساعت)`:''):(w.hours?fa(w.hours)+' ساعت':'')],['شیوه',[w.mode,w.platform].filter(Boolean).join('، ')]].filter(r=>r[1]);
   const canCert = w.certs && st!=='soon';
+  const meetU = st!=='done' ? httpsUrl(w.meetUrl) : '', evalU = st!=='soon' ? httpsUrl(w.evalUrl) : '';
   return h('article',{class:'card'+(i>=0?' enter':''),style:i>=0?`--i:${i}`:''}, poster,
     h('div',{class:'card-body'},
       h('div',{class:'kind'}, w.kind||'کارگاه'),
@@ -394,6 +397,8 @@ function card(w,i=-1){
       w.group ? h('span',{class:'grp'},w.group) : null,
       h('div',{class:'card-foot'},
         h('button',{class:'btn ghost sm',type:'button',onclick:()=>openLightbox(src),disabled:!src},'مشاهده پوستر'),
+        meetU ? h('a',{class:'btn gold sm',href:meetU,target:'_blank',rel:'noopener'},'ورود به جلسه') : null,
+        evalU ? h('a',{class:'btn ghost sm',href:evalU,target:'_blank',rel:'noopener'},'ارزشیابی') : null,
         canCert ? h('button',{class:'btn sm',type:'button',onclick:()=>{S.pick=w.id; renderCertSelect(); location.hash='certificate'; setTimeout(()=>$('#cert-name').focus(),50);}},'دریافت گواهی') : null)));
 }
 function renderGrid(){
@@ -599,6 +604,7 @@ const Admin = (() => {
       day:h('input',{class:'inp',id:'f-day',type:'number',min:1,max:31,required:true}), month:sel('f-mon',MONTHS), year:h('input',{class:'inp',id:'f-year',type:'number',value:1405,required:true}),
       time:h('input',{class:'inp',id:'f-time',placeholder:'مثال: ۹ تا ۱۲'}), hours:h('input',{class:'inp',id:'f-hours',type:'number',step:'0.5',min:0.5,required:true}),
       mode:sel('f-mode',['مجازی','حضوری','ترکیبی']), platform:h('input',{class:'inp',id:'f-plat',placeholder:'مثال: Adobe Connect'}),
+      meet:h('input',{class:'inp',id:'f-meet',type:'url',dir:'ltr',placeholder:'https://meet.google.com/…'}), evalu:h('input',{class:'inp',id:'f-eval',type:'url',dir:'ltr',placeholder:'https://docs.google.com/forms/…'}),
       count:h('input',{class:'inp',id:'f-count',type:'number',min:0,placeholder:'برای گزارش'}), note:h('textarea',{class:'inp',id:'f-note'}), certs:h('input',{type:'checkbox',id:'f-certs',checked:true}),
       poster:h('input',{class:'inp',id:'f-poster',type:'file',accept:'image/png,image/jpeg,image/webp'})
     };
@@ -622,6 +628,7 @@ const Admin = (() => {
       h('div',{class:'row2'},field('ساعت برگزاری',f.time,'f-time'),field('مدت (ساعت)',f.hours,'f-hours'),field('شیوه',f.mode,'f-mode'),field('پلتفرم یا مکان',f.platform,'f-plat'),field('تعداد شرکت‌کنندگان',f.count,'f-count')),
       field('توضیحات و نحوه ثبت‌نام',f.note,'f-note'),
       h('div',{class:'row2',style:'align-items:end'},field('پوستر',f.poster,'f-poster'),el.pimg),
+      h('div',{class:'row2'},field('لینک جلسه (Google Meet و مانند آن)',f.meet,'f-meet'),field('لینک فرم ارزشیابی',f.evalu,'f-eval')),
       h('label',{class:'f',style:'display:flex;gap:8px;align-items:center',for:'f-certs'},f.certs,'صدور گواهی برای این برنامه فعال باشد'),
       h('div',{class:'actions'},h('button',{class:'btn',type:'submit'},'ذخیره'),el.cancel), el.fmsg);
     el.form.addEventListener('submit',save);
@@ -634,7 +641,7 @@ const Admin = (() => {
     editing=w; const f=el.f; f.title.value=w.title; f.subtitle.value=w.subtitle||''; f.kind.value=w.kind||'کارگاه'; f.group.value=w.group||GROUPS[0];
     f.speakers.value=(w.speakers||[]).map(s=>s.role?`${s.name} - ${s.role}`:s.name).join('\n');
     const y=yearOf(w), m=Math.floor(w.sort/100)%100, d=w.sort%100; f.year.value=y; f.month.value=MONTHS[m-1]; f.day.value=d;
-    f.time.value=w.time||''; f.hours.value=w.hours||''; f.mode.value=w.mode||'مجازی'; f.platform.value=w.platform||''; f.note.value=w.note||''; f.certs.checked=!!w.certs; f.count.value=w.count||'';
+    f.time.value=w.time||''; f.hours.value=w.hours||''; f.mode.value=w.mode||'مجازی'; f.platform.value=w.platform||''; f.note.value=w.note||''; f.certs.checked=!!w.certs; f.count.value=w.count||''; f.meet.value=w.meetUrl||''; f.evalu.value=w.evalUrl||'';
     posterAsset=w.posterAsset||null; posterPath=w.poster||null; const src=posterSrc(w); el.pimg.hidden=!src; if(src) el.pimg.src=src;
     el.ftitle.textContent='ویرایش: '+w.title; el.cancel.hidden=false; el.form.scrollIntoView({behavior:'smooth'});
   }
@@ -646,7 +653,7 @@ const Admin = (() => {
     const sort=year*10000+mon*100+day;
     const base = {kind:f.kind.value,title:cleanName(f.title.value),subtitle:cleanName(f.subtitle.value),group:f.group.value,speakers,
       date:fa(`${day} ${MONTHS[mon-1]} ${year}`),sort,time:fa(cleanName(f.time.value)),hours:+en(f.hours.value),mode:f.mode.value,platform:cleanName(f.platform.value),
-      note:f.note.value.trim(),certs:f.certs.checked,count:+en(f.count.value||'0')||0,posterAsset:posterAsset||null,poster:posterAsset?'':(posterPath||'')};
+      note:f.note.value.trim(),meetUrl:httpsUrl(f.meet.value),evalUrl:httpsUrl(f.evalu.value),certs:f.certs.checked,count:+en(f.count.value||'0')||0,posterAsset:posterAsset||null,poster:posterAsset?'':(posterPath||'')};
     let w;
     if(editing){ w={...editing,...base}; if(yearOf(editing)!==year){ say(el.fmsg,'برای حفظ شماره گواهی‌ها، سال برنامه ثبت‌شده قابل تغییر نیست.','err'); return; } }
     else { const no=Math.max(0,...S.workshops.filter(x=>yearOf(x)===year).map(x=>x.no))+1; w={id:`w${year}-${pad(no,2)}`,no,...base}; }
